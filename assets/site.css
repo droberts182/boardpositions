@@ -409,3 +409,54 @@ footer.site{border-top:1px solid var(--line);padding-block:48px 40px;font-size:.
 .band .fcard h3{color:var(--band-ink)}
 .band .fcard p{color:var(--band-muted)}
 .band .fcard .textlink{color:var(--peach)}
+
+/* ===== Hero animation: an animated board meeting ===== */
+.th-table{overflow:hidden}
+/* A slow light sweep across the table top. */
+.th-table::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,color-mix(in srgb,#fff 38%,transparent) 80%,transparent 90%);animation:th-sheen 14s linear infinite;pointer-events:none;mix-blend-mode:soft-light}
+@keyframes th-sheen{to{transform:rotate(1turn)}}
+.th-top{z-index:1}
+.th-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px;animation:th-blink 1.6s ease-in-out infinite}
+@keyframes th-blink{50%{opacity:.25}}
+.th-q.typing::after{content:"";display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:th-blink .8s steps(1) infinite}
+.th-say{margin:6px 0 0;display:grid;gap:2px;font-size:.8rem;line-height:1.35;min-height:3.9em;opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}
+.th-say.show{opacity:1;transform:none}
+.th-say-who{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.th-say-what{font-family:var(--display);font-style:italic;font-size:.98rem;color:var(--ink)}
+.th-say.decision .th-say-who{color:var(--ok)}
+.th-say.decision .th-say-who::before{content:"✓ "}
+.th-say.decision .th-say-what{font-style:normal;font-weight:600;font-family:var(--body);font-size:.86rem}
+
+/* Lines from the owner to each advisor, drawn as they sit down. */
+.th-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.th-link{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;opacity:.35;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1),opacity .4s,stroke-width .4s}
+.th-link.on{stroke-dashoffset:0}
+.th-link.instant{transition:none}
+.th-link.hot{opacity:.95;stroke-width:2.25;stroke-dasharray:3 5;animation:th-flow 1s linear infinite}
+@keyframes th-flow{to{stroke-dashoffset:-16}}
+
+/* Advisors walk in, sit, and their name cards fold up. */
+.th-seat{perspective:600px}
+.th-seat[data-i]{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.92);transition:opacity .45s ease,transform .7s cubic-bezier(.34,1.45,.64,1)}
+.th-seat[data-i].seated{opacity:1;transform:none}
+.th-seat[data-i].leaving{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.95);transition:opacity .4s ease,transform .5s ease-in}
+.th-seat[data-i] .tent{transform-origin:50% 100%;transform:rotateX(-88deg);transition:transform .55s cubic-bezier(.34,1.4,.64,1) .28s,border-color .3s,box-shadow .3s}
+.th-seat[data-i].seated .tent{transform:none}
+.th-seat[data-i].leaving .tent{transform:rotateX(-88deg);transition-delay:0s}
+.chair{transition:box-shadow .3s,transform .3s}
+.th-seat.speaking .chair,.th-owner.deciding .chair{animation:th-ring 1.3s ease-out infinite}
+@keyframes th-ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.th-seat.speaking .tent{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 30px -18px rgba(180,71,31,.55)}
+.th-owner.deciding .tent{border-color:var(--ok)}
+/* The open seat breathes, inviting someone to take it. */
+.th-open .chair{animation:th-breathe 2.8s ease-in-out infinite}
+@keyframes th-breathe{50%{transform:scale(1.12);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}}
+
+@media (max-width:620px){.th-links{display:none}.th-say{min-height:0}}
+@media (prefers-reduced-motion: reduce){
+  .th-table::after,.th-live,.th-open .chair{animation:none}
+  .th-seat[data-i],.th-seat[data-i] .tent,.th-link{transition:none}
+}
+/* Advisors walking in from off-stage must never widen the page. */
+.hero{overflow-x:clip}
+@media (max-width:620px){.th-top{position:relative;inset:auto}.th-say{min-height:3.4em}}

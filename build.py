@@ -14,7 +14,7 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
-ASSET_VERSION = "4"  # bump when site.css or a script changes, to bust caches
+ASSET_VERSION = "5"  # bump when site.css or a script changes, to bust caches
 
 NAV = [
     ("features", "features.html", "Features"),
