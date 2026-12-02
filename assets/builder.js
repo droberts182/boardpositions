@@ -75,7 +75,7 @@
     const first = seats[1] || seats[0];
     $("r-draft").textContent =
 `${first.title} wanted
-${ind} business · Los Angeles area · ${team} people
+${ind} business · Atlanta area · ${team} people
 
 We're a growing ${ind === "Other" ? "" : ind.toLowerCase() + " "}business looking for an advisor to ${fmtKey === "room" ? "join a one-time decision session" : "join a small advisory board"}.
 Focus: ${first.why.replace(/\.$/, "").toLowerCase()}.

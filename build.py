@@ -14,7 +14,7 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
-ASSET_VERSION = "1"  # bump when site.css or a script changes, to bust caches
+ASSET_VERSION = "2"  # bump when site.css or a script changes, to bust caches
 
 NAV = [
     ("businesses", "businesses.html", "Small businesses"),
@@ -71,7 +71,7 @@ FOOTER = """<footer class="site">
     <div class="foot">
       <div>
         <a class="brand" href="index.html">{logo}<span>BoardPositions<span class="dom">.com</span></span></a>
-        <p style="margin-top:12px;max-width:34ch">Advisory boards for companies too small for a board of directors. Starting in Los Angeles.</p>
+        <p style="margin-top:12px;max-width:34ch">Advisory boards for companies too small for a board of directors. Starting in Atlanta.</p>
       </div>
       <div><h4>For companies</h4><ul>
         <li><a href="businesses.html">Small businesses</a></li>
