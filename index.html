@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -161,12 +161,74 @@
       <p class="eyebrow">How it works</p>
       <h2>From "I need help" to a first meeting in a few weeks.</h2>
     </div>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><h3>Tell us about the business</h3><p>Five minutes of questions about your stage, numbers and the decisions keeping you up.</p></div>
-      <div class="step"><span class="n">02</span><h3>We design the board</h3><p>A recommended set of seats, such as finance, marketing and an operator from your industry.</p></div>
-      <div class="step"><span class="n">03</span><h3>Meet your shortlist</h3><p>Read advisor profiles and book 20-minute video intros from inside the site.</p></div>
-      <div class="step"><span class="n">04</span><h3>Sign the agreement</h3><p>A standard advisor agreement covering confidentiality, term and pay, signed online.</p></div>
-      <div class="step"><span class="n">05</span><h3>Meet in the boardroom</h3><p>Agendas, pre-reads, notes and action items that carry over from meeting to meeting.</p></div>
+    <div class="steps journey" data-journey>
+      <div class="j-track" aria-hidden="true"><span class="j-fill"></span><span class="j-dot"></span></div>
+
+      <div class="step" style="--i:0">
+        <svg class="j-ill" viewBox="0 0 140 90" aria-hidden="true">
+          <rect class="il-card" x="22" y="6" width="96" height="78" rx="9"/>
+          <g style="--d:0"><rect class="il-box" x="34" y="18" width="13" height="13" rx="3"/><path class="il-check" d="M37 25l3 3 6-7"/><rect class="il-bar" x="54" y="22" width="50" height="5" rx="2.5"/></g>
+          <g style="--d:1"><rect class="il-box" x="34" y="39" width="13" height="13" rx="3"/><path class="il-check" d="M37 46l3 3 6-7"/><rect class="il-bar" x="54" y="43" width="40" height="5" rx="2.5"/></g>
+          <g style="--d:2"><rect class="il-box" x="34" y="60" width="13" height="13" rx="3"/><path class="il-check" d="M37 67l3 3 6-7"/><rect class="il-bar" x="54" y="64" width="46" height="5" rx="2.5"/></g>
+        </svg>
+        <span class="n">01</span><h3>Tell us about the business</h3><p>Five minutes of questions about your stage, numbers and the decisions keeping you up.</p>
+      </div>
+
+      <div class="step" style="--i:1">
+        <svg class="j-ill" viewBox="0 0 140 90" aria-hidden="true">
+          <defs><linearGradient id="j-frame" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="var(--navy)"/><stop offset=".5" stop-color="var(--teal)"/></linearGradient></defs>
+          <rect class="il-table" x="40" y="16" width="60" height="58" rx="13"/>
+          <line class="il-link" x1="40" y1="16" x2="100" y2="16"/>
+          <circle class="il-seat il-owner" style="--d:0" cx="70" cy="11" r="6"/>
+          <circle class="il-seat" style="--d:1" cx="40" cy="16" r="6.5"/>
+          <circle class="il-seat" style="--d:2" cx="100" cy="16" r="6.5"/>
+          <circle class="il-seat" style="--d:3" cx="100" cy="74" r="6.5"/>
+          <circle class="il-seat" style="--d:4" cx="40" cy="74" r="6.5"/>
+          <circle class="il-seat" style="--d:5" cx="70" cy="80" r="6"/>
+        </svg>
+        <span class="n">02</span><h3>We design the board</h3><p>A recommended set of seats, such as finance, marketing and an operator from your industry.</p>
+      </div>
+
+      <div class="step" style="--i:2">
+        <svg class="j-ill" viewBox="0 0 140 90" aria-hidden="true">
+          <g class="il-pcard il-left"><rect x="53" y="18" width="34" height="50" rx="6"/><circle cx="70" cy="33" r="7"/><rect class="il-bar" x="60" y="46" width="20" height="4" rx="2"/><rect class="il-bar" x="62" y="54" width="16" height="4" rx="2"/></g>
+          <g class="il-pcard il-right"><rect x="53" y="18" width="34" height="50" rx="6"/><circle cx="70" cy="33" r="7"/><rect class="il-bar" x="60" y="46" width="20" height="4" rx="2"/><rect class="il-bar" x="62" y="54" width="16" height="4" rx="2"/></g>
+          <g class="il-pcard il-mid"><rect x="53" y="14" width="34" height="50" rx="6"/><circle cx="70" cy="29" r="7"/><rect class="il-bar" x="60" y="42" width="20" height="4" rx="2"/><rect class="il-bar" x="62" y="50" width="16" height="4" rx="2"/></g>
+          <g class="il-pick"><circle cx="86" cy="16" r="8"/><path d="M82 16l3 3 5-6"/></g>
+        </svg>
+        <span class="n">03</span><h3>Meet your shortlist</h3><p>Read advisor profiles and book 20-minute video intros from inside the site.</p>
+      </div>
+
+      <div class="step" style="--i:3">
+        <svg class="j-ill" viewBox="0 0 140 90" aria-hidden="true">
+          <rect class="il-card" x="36" y="6" width="68" height="78" rx="7"/>
+          <rect class="il-bar" x="46" y="18" width="48" height="4" rx="2" style="--d:0"/>
+          <rect class="il-bar" x="46" y="27" width="40" height="4" rx="2" style="--d:1"/>
+          <rect class="il-bar" x="46" y="36" width="44" height="4" rx="2" style="--d:2"/>
+          <line class="il-rule" x1="46" y1="70" x2="86" y2="70"/>
+          <path class="il-sign" d="M47 66c4-9 8-12 9-6s-3 9 2 5 7-10 9-5-1 7 4 3 6-6 9-2"/>
+          <g class="il-seal"><circle cx="92" cy="66" r="8"/><path d="M88 66l3 3 5-6"/></g>
+        </svg>
+        <span class="n">04</span><h3>Sign the agreement</h3><p>A standard advisor agreement covering confidentiality, term and pay, signed online.</p>
+      </div>
+
+      <div class="step" style="--i:4">
+        <svg class="j-ill" viewBox="0 0 140 90" aria-hidden="true">
+          <rect class="il-card" x="26" y="8" width="88" height="74" rx="9"/>
+          <path class="il-head" d="M26 17a9 9 0 0 1 9-9h70a9 9 0 0 1 9 9v6H26z"/>
+          <circle class="il-live" cx="104" cy="15.5" r="2.6"/>
+          <g class="il-days">
+            <rect x="36" y="32" width="12" height="10" rx="2"/><rect x="54" y="32" width="12" height="10" rx="2"/><rect x="72" y="32" width="12" height="10" rx="2"/><rect x="90" y="32" width="12" height="10" rx="2"/>
+            <rect x="36" y="48" width="12" height="10" rx="2"/><rect x="54" y="48" width="12" height="10" rx="2"/><rect x="72" y="48" width="12" height="10" rx="2"/><rect x="90" y="48" width="12" height="10" rx="2"/>
+            <rect x="36" y="64" width="12" height="10" rx="2"/><rect x="54" y="64" width="12" height="10" rx="2"/><rect x="72" y="64" width="12" height="10" rx="2"/><rect x="90" y="64" width="12" height="10" rx="2"/>
+          </g>
+          <circle class="il-ring" cx="60" cy="37" r="10"/>
+          <path class="il-carry" d="M68 43c10 6 14 12 10 19"/>
+          <path class="il-carry-head" d="M74 59l4 4 3-5"/>
+          <rect class="il-next" x="72" y="64" width="12" height="10" rx="2"/>
+        </svg>
+        <span class="n">05</span><h3>Meet in the boardroom</h3><p>Agendas, pre-reads, notes and action items that carry over from meeting to meeting.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -249,7 +311,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=6" defer></script>
-<script src="assets/hero.js?v=6" defer></script>
+<script src="assets/site.js?v=7" defer></script>
+<script src="assets/hero.js?v=7" defer></script>
+<script src="assets/journey.js?v=7" defer></script>
 </body>
 </html>

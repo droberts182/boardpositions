@@ -519,3 +519,88 @@ header.site .bp-stem{animation:bp-fade .4s ease both .4s}
   .bp-mark .bp-top,.bp-mark .bp-node:first-child,.bp-mark .bp-stem:first-of-type{fill:#4A72BC}
   .bp-mark .bp-nodes{stroke:var(--paper)}
 }
+
+/* ===== How it works: the journey ===== */
+.journey{position:relative;--p:0;padding-top:22px}
+.journey .step{border-top:0;padding-top:18px;opacity:.38;transform:translateY(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.journey .step.on{opacity:1;transform:none}
+.journey .step .n{display:inline-flex;align-items:center;gap:8px}
+.journey .step h3{transition:color .4s}
+/* The track, its teal fill and the travelling seat. */
+.j-track{position:absolute;left:0;right:0;top:6px;height:3px;border-radius:3px;background:var(--line)}
+.j-fill{position:absolute;inset:0;width:calc(var(--p) * 100%);border-radius:3px;background:linear-gradient(90deg,var(--navy),var(--teal))}
+.j-dot{position:absolute;top:50%;left:calc(var(--p) * 100%);width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F7F8FA 0,#C9CED4 55%,#959CA4 100%);box-shadow:0 0 0 3px var(--paper),0 4px 10px rgba(15,30,54,.3)}
+.journey.done .j-dot{animation:j-arrive .9s cubic-bezier(.34,1.6,.64,1)}
+@keyframes j-arrive{40%{transform:scale(1.35)}}
+/* A node on the track above each step that lights up as the seat passes. */
+.journey .step::before{content:"";position:absolute;top:-22px;left:0;width:15px;height:15px;margin-top:0;border-radius:50%;background:var(--paper);border:3px solid var(--line);transition:border-color .4s,background .4s,transform .5s cubic-bezier(.34,1.6,.64,1)}
+.journey .step{position:relative}
+.journey .step.on::before{border-color:var(--teal);background:var(--teal);transform:scale(1.15)}
+
+/* Illustrations */
+.j-ill{width:100%;max-width:170px;height:auto;display:block;margin:0 0 8px -6px;overflow:visible}
+.il-card{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.il-bar{fill:var(--line);transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.25s + var(--d,0) * .35s)}
+.step.on .il-bar{transform:none}
+/* 1 · questionnaire: boxes tick one by one */
+.il-box{fill:var(--surface);stroke:var(--silver);stroke-width:1.5;transition:fill .3s,stroke .3s;transition-delay:calc(.45s + var(--d) * .35s)}
+.il-check{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .35s ease;transition-delay:calc(.55s + var(--d) * .35s)}
+.step.on g[style*="--d"] .il-box{fill:var(--teal);stroke:var(--teal)}
+.step.on .il-check{stroke-dashoffset:0}
+/* 2 · the board: a small logo-style table gets its seats */
+.il-table{fill:var(--surface);stroke:url(#j-frame);stroke-width:7;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) .15s}
+.step.on .il-table{stroke-dashoffset:0}
+.il-link{display:none}
+.il-seat{fill:url(#bp-silver);stroke:var(--paper);stroke-width:2.5;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.34,1.7,.64,1);transition-delay:calc(.8s + var(--d) * .12s)}
+.il-owner{fill:var(--navy)}
+.step.on .il-seat{transform:none}
+.journey.done .step.on .il-seat{animation:il-breathe 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * .25s)}
+@keyframes il-breathe{50%{transform:scale(1.15)}}
+/* 3 · shortlist: cards fan out, one gets picked */
+.il-pcard rect:first-child{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.il-pcard circle{fill:var(--line)}
+.il-pcard{transform-box:view-box;transform-origin:70px 70px;transition:transform .8s cubic-bezier(.34,1.3,.64,1) .2s}
+.step.on .il-left{transform:translateX(-30px) rotate(-12deg)}
+.step.on .il-right{transform:translateX(30px) rotate(12deg)}
+.il-mid rect:first-child{transition:stroke .4s .9s}
+.il-mid circle{transition:fill .4s .9s}
+.step.on .il-mid rect:first-child{stroke:var(--teal);stroke-width:2}
+.step.on .il-mid circle{fill:var(--silver)}
+.il-pick circle{fill:var(--teal)}
+.il-pick path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.il-pick{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.34,1.8,.64,1) 1.1s}
+.step.on .il-pick{transform:none}
+/* 4 · agreement: the signature writes itself, then the seal */
+.il-rule{stroke:var(--line);stroke-width:1.5}
+.il-sign{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset 1.2s cubic-bezier(.5,0,.3,1) 1.1s}
+.step.on .il-sign{stroke-dashoffset:0}
+.il-seal circle{fill:var(--teal)}
+.il-seal path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.il-seal{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-90deg);transition:transform .5s cubic-bezier(.34,1.7,.64,1) 2.2s}
+.step.on .il-seal{transform:none}
+/* 5 · boardroom: the next meeting gets circled and an action item carries forward */
+.il-head{fill:var(--navy)}
+.il-live{fill:var(--peach)}
+.journey.done .il-live{animation:th-blink 1.6s ease-in-out infinite}
+.il-days rect{fill:var(--line)}
+.il-ring{fill:none;stroke:var(--teal);stroke-width:2.4;stroke-dasharray:64;stroke-dashoffset:64;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;transition:stroke-dashoffset .8s ease .4s}
+.step.on .il-ring{stroke-dashoffset:0}
+.il-carry{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-dasharray:3 4;opacity:0;transition:opacity .4s 1.1s}
+.step.on .il-carry{opacity:1;animation:il-flow 1s linear infinite}
+@keyframes il-flow{to{stroke-dashoffset:-14}}
+.il-carry-head{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s 1.4s}
+.step.on .il-carry-head{opacity:1}
+.il-next{fill:var(--line);transition:fill .4s 1.6s}
+.step.on .il-next{fill:var(--accent-soft);stroke:var(--teal);stroke-width:1.5}
+
+@media (max-width:640px){
+  .journey{padding-top:0}
+  .j-track{display:none}
+  .journey .step{padding-left:30px}
+  .journey .step::before{top:22px;left:0}
+  .journey .step::after{content:"";position:absolute;left:6px;top:42px;bottom:-26px;width:3px;border-radius:3px;background:var(--line)}
+  .journey .step:last-child::after{display:none}
+  .journey .step.on::after{background:linear-gradient(var(--teal),var(--line))}
+  .j-ill{max-width:150px}
+}
