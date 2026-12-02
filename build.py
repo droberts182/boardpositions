@@ -14,7 +14,7 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
-ASSET_VERSION = "5"  # bump when site.css or a script changes, to bust caches
+ASSET_VERSION = "6"  # bump when site.css or a script changes, to bust caches
 
 NAV = [
     ("features", "features.html", "Features"),
@@ -27,12 +27,12 @@ NAV = [
 ]
 
 LOGO = (
-    '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">'
-    '<rect x="1" y="1" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>'
-    '<circle cx="8" cy="9" r="2.2" fill="currentColor"/><circle cx="13" cy="9" r="2.2" fill="currentColor"/>'
-    '<circle cx="18" cy="9" r="2.2" fill="none" stroke="var(--accent)" stroke-width="1.5"/>'
-    '<rect x="5" y="15" width="16" height="5" rx="1" fill="currentColor"/></svg>'
+    '<svg class="bp-mark" width="30" height="36" viewBox="0 0 104 124" aria-hidden="true">'
+    '<defs><radialGradient id="bp-silver" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".55" stop-color="#C9CED4"/><stop offset="1" stop-color="#959CA4"/></radialGradient><mask id="bp-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="104" height="124"><rect width="104" height="124" fill="#fff"/><rect x="18" y="24" width="56" height="74" rx="9" fill="#000"/></mask></defs><g mask="url(#bp-cut)"><path class="bp-top" fill="#0F2A5C" d="M12 8H66A30 25 0 0 1 66 58H0V20A12 12 0 0 1 12 8Z"/><path class="bp-bot" fill="#13808F" d="M0 64H70A30 25 0 0 1 70 114H12A12 12 0 0 1 0 102Z"/></g><rect class="bp-stem" x="43.5" y="12" width="5" height="16" rx="2.5" fill="#0F2A5C"/><rect class="bp-stem" x="44" y="94" width="4" height="18" rx="2" fill="#A3A9B0"/><g class="bp-nodes" stroke="#fff" stroke-width="3"><circle class="bp-node" style="--i:0" cx="46" cy="9" r="7" fill="#0F2A5C"/><circle class="bp-node" style="--i:1" cx="68" cy="31" r="7.5" fill="url(#bp-silver)"/><circle class="bp-node" style="--i:2" cx="68" cy="91" r="7.5" fill="url(#bp-silver)"/><circle class="bp-node" style="--i:3" cx="46" cy="115" r="7" fill="url(#bp-silver)"/><circle class="bp-node" style="--i:4" cx="24" cy="91" r="7.5" fill="url(#bp-silver)"/><circle class="bp-node" style="--i:5" cx="24" cy="31" r="7.5" fill="url(#bp-silver)"/></g>'
+    '</svg>'
 )
+
+WORDMARK = '<span class="wm"><span class="wm-a">Board</span><span class="wm-b">Positions</span><span class="dom">.com</span></span>'
 
 HEAD = """<!doctype html>
 <html lang="en">
@@ -44,11 +44,11 @@ HEAD = """<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#13221C">
+<meta name="theme-color" content="#0F2A5C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css?v={v}">
 </head>
 <body>
@@ -57,7 +57,7 @@ HEAD = """<!doctype html>
 
 HEADER = """<header class="site">
   <div class="wrap nav">
-    <a class="brand" href="index.html" aria-label="BoardPositions.com home">{logo}<span>BoardPositions<span class="dom">.com</span></span></a>
+    <a class="brand" href="index.html" aria-label="BoardPositions.com home">{logo}{wordmark}</a>
     <ul class="nav-links" id="nav-links">{links}</ul>
     <div class="nav-cta">
       <a class="btn small" href="businesses.html#build">Build your board</a>
@@ -71,7 +71,7 @@ FOOTER = """<footer class="site">
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="index.html">{logo}<span>BoardPositions<span class="dom">.com</span></span></a>
+        <a class="brand" href="index.html">{logo}{wordmark}</a>
         <p style="margin-top:12px;max-width:34ch">Advisory boards for companies too small for a board of directors. Starting in Atlanta.</p>
       </div>
       <div><h4>For companies</h4><ul>
@@ -124,9 +124,9 @@ def build_page(src: pathlib.Path) -> str:
     )
     return (
         HEAD.format(title=meta["title"], description=meta["description"], v=ASSET_VERSION)
-        + HEADER.format(logo=LOGO, links=links)
+        + HEADER.format(logo=LOGO, links=links, wordmark=WORDMARK)
         + body.rstrip() + "\n"
-        + FOOTER.format(logo=LOGO)
+        + FOOTER.format(logo=LOGO, wordmark=WORDMARK)
         + TAIL.format(v=ASSET_VERSION, scripts=scripts)
     )
 

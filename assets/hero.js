@@ -96,8 +96,9 @@
       const [x, y] = center(seat.querySelector(".chair"));
       const mx = (ox + x) / 2 - tcx, my = (oy + y) / 2 - tcy;
       const len = Math.hypot(mx, my) || 1, ux = mx / len, uy = my / len;
-      const rim = (rx * ry) / Math.hypot(ry * ux, rx * uy);
-      const qx = tcx + ux * rim * 1.6, qy = tcy + uy * rim * 1.6;
+      // Distance from the centre to the table's (rectangular) edge in this direction.
+      const rim = Math.min(rx / Math.max(Math.abs(ux), 1e-6), ry / Math.max(Math.abs(uy), 1e-6));
+      const qx = tcx + ux * rim * 1.45, qy = tcy + uy * rim * 1.45;
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", `M${ox} ${oy} Q${qx} ${qy} ${x} ${y}`);
       path.setAttribute("class", "th-link");

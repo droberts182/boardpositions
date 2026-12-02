@@ -1,21 +1,23 @@
 /* BoardPositions.com — advisory boards for startups and small businesses.
-   Layout idea: a well-run boardroom. Editorial serif headlines, quiet paper surfaces,
-   one peach-terracotta accent (a nod to Atlanta), and the "seat" (an empty chair waiting for the right person) as the recurring device. */
+   Brand: the logo's B is a boardroom table seen from above, with silver seats around it.
+   Navy and teal from the logo, silver for seats, geometric Outfit headings to match the wordmark. */
 :root{
-  --paper:#F5F0E6; --surface:#FFFDF8; --ink:#13221C; --muted:#56625B; --line:#E0D8C8;
-  --accent:#B4471F; --accent-soft:#F7E2D4; --peach:#F2A07B; --ok:#2E6B4F; --ok-soft:#DDEDE2;
-  --wood:#E4D2AF; --wood-edge:#C9AE80;
-  --band:#13221C; --band-ink:#F3EDE2; --band-muted:#A9B5AD; --band-line:#2A3D35;
-  --display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --navy:#0F2A5C; --teal:#13808F; --silver:#A3A9B0;
+  --paper:#F6F8FA; --surface:#FFFFFF; --ink:#0F1E36; --muted:#556275; --line:#DDE3EA;
+  --accent:#11707E; --accent-soft:#E0F0F2; --peach:#5CC3CF; --ok:#2E6B4F; --ok-soft:#DDEDE2;
+  --wood:#EEF2F6; --wood-edge:#C9D2DC;
+  --band:#0F2A5C; --band-ink:#EEF3F9; --band-muted:#AFC0D6; --band-line:#2A4677;
+  --display:"Outfit", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
   --wrap:1180px; --r:8px; --R:14px;
 }
 @media (prefers-color-scheme: dark){:root{
-  --paper:#0E1512; --surface:#15201B; --ink:#EEE8DD; --muted:#9DA9A1; --line:#26332D;
-  --accent:#F08A5D; --accent-soft:#3A2219; --peach:#F2A07B; --ok:#7CC6A0; --ok-soft:#16291F;
-  --wood:#2A2A22; --wood-edge:#3A3a2E;
-  --band:#09100D; --band-ink:#EEE8DD; --band-muted:#8F9C94; --band-line:#1F2C26; color-scheme:dark;}}
+  --navy:#2D5299; --teal:#2AA7B6; --silver:#8E959D;
+  --paper:#0A1426; --surface:#111D33; --ink:#E9EEF5; --muted:#9AA7B8; --line:#22314B;
+  --accent:#4CC0CD; --accent-soft:#0F2E38; --peach:#5CC3CF; --ok:#7CC6A0; --ok-soft:#16291F;
+  --wood:#16243D; --wood-edge:#2B3C5C;
+  --band:#081A3A; --band-ink:#E9EEF5; --band-muted:#93A6C2; --band-line:#1F3561; color-scheme:dark;}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -28,7 +30,7 @@ img,svg{max-width:100%}
 .skip:focus{left:8px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
 @media (min-width:720px){.wrap{padding-inline:32px}}
-h1,h2,h3,h4{font-family:var(--display);font-weight:500;line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.02em}
 h1{font-size:clamp(2.4rem,5.4vw,4.2rem)}
 h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
 h3{font-size:1.28rem}
@@ -460,3 +462,60 @@ footer.site{border-top:1px solid var(--line);padding-block:48px 40px;font-size:.
 /* Advisors walking in from off-stage must never widen the page. */
 .hero{overflow-x:clip}
 @media (max-width:620px){.th-top{position:relative;inset:auto}.th-say{min-height:3.4em}}
+
+
+/* ===== Brand: logo, wordmark and logo animation ===== */
+.brand{font-family:var(--display);font-size:1.32rem;font-weight:500;letter-spacing:-.01em;gap:10px}
+.brand .wm-a{color:var(--navy)}
+.brand .wm-b{color:var(--teal)}
+.brand .dom{color:var(--silver);font-size:.9rem;margin-left:1px}
+@media (prefers-color-scheme: dark){.brand .wm-a{color:#E9EEF5}}
+.band .brand .wm-a{color:var(--band-ink)}
+.bp-mark{overflow:visible}
+/* On load the two halves of the B slide together and the seats pop in around the table. */
+header.site .bp-top{animation:bp-in-top .7s cubic-bezier(.2,.8,.2,1) both}
+header.site .bp-bot{animation:bp-in-bot .7s cubic-bezier(.2,.8,.2,1) both}
+header.site .bp-node{transform-box:fill-box;transform-origin:center;animation:bp-pop .5s cubic-bezier(.34,1.6,.64,1) both;animation-delay:calc(.45s + var(--i) * .09s)}
+header.site .bp-stem{animation:bp-fade .4s ease both .4s}
+@keyframes bp-in-top{from{transform:translateY(-14px);opacity:0}}
+@keyframes bp-in-bot{from{transform:translateY(14px);opacity:0}}
+@keyframes bp-pop{from{transform:scale(0)}}
+@keyframes bp-fade{from{opacity:0}}
+/* Hovering the logo sends a ripple around the seats. */
+.brand:hover .bp-node{animation:bp-ripple .6s ease both;animation-delay:calc(var(--i) * .07s)}
+@keyframes bp-ripple{40%{transform:scale(1.25)}}
+
+/* Headings: the wordmark's geometric type; emphasis in teal instead of italics. */
+.hero-copy h1 em,.page-hero h1 em{font-style:normal;color:var(--accent);font-weight:600}
+.hero h1{letter-spacing:-.03em;font-weight:500}
+.fnum{font-style:normal;font-weight:300}
+.stat .num{font-weight:400}
+.big,.price{font-family:var(--display);font-weight:500}
+.th-say-what{font-family:var(--display);font-style:normal;font-weight:400}
+.th-q{font-weight:500}
+.hero{background:radial-gradient(55% 65% at 85% 35%,color-mix(in srgb,var(--teal) 14%,transparent),transparent 70%)}
+.btn.brass{background:var(--teal);border-color:var(--teal)}
+.listing::before{background:linear-gradient(90deg,var(--navy),var(--teal))}
+.tent::before{background:linear-gradient(90deg,var(--navy),var(--teal))}
+.way.feature,.plan.feature{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 24px 50px -36px rgba(15,42,92,.5)}
+
+/* ===== Hero table in the logo's shape: a white table inside a navy and teal frame ===== */
+.th-table{border-radius:30px;border:12px solid transparent;
+  background:linear-gradient(var(--surface),var(--surface)) padding-box,
+             linear-gradient(180deg,var(--navy) 0 49%,var(--paper) 49% 51%,var(--teal) 51% 100%) border-box;
+  box-shadow:0 40px 70px -42px rgba(15,42,92,.55)}
+.th-table::after{background:conic-gradient(from 0deg,transparent 0 72%,color-mix(in srgb,var(--teal) 12%,transparent) 82%,transparent 92%);mix-blend-mode:normal}
+/* Seats are the logo's silver nodes; the owner is the navy one. */
+.chair{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7F8FA 0,#C9CED4 55%,#959CA4 100%);box-shadow:0 0 0 3px var(--surface),0 3px 8px rgba(15,30,54,.25)}
+.th-owner .chair{background:radial-gradient(circle at 35% 30%,#3D5C93 0,var(--navy) 60%)}
+.th-open .chair{background:transparent;border:2px dashed var(--teal);box-shadow:none}
+@keyframes th-ring{0%{box-shadow:0 0 0 3px var(--surface),0 0 0 3px color-mix(in srgb,var(--teal) 60%,transparent)}100%{box-shadow:0 0 0 3px var(--surface),0 0 0 16px transparent}}
+.th-link{stroke:var(--teal)}
+.th-live{background:var(--teal)}
+.th-seat.speaking .tent{border-color:var(--teal);box-shadow:0 18px 30px -18px rgba(19,128,143,.55)}
+@media (max-width:620px){.th-table{border-width:8px;border-radius:22px}}
+/* Dark mode: lift the logo's navy so it reads on a dark background. */
+@media (prefers-color-scheme: dark){
+  .bp-mark .bp-top,.bp-mark .bp-node:first-child,.bp-mark .bp-stem:first-of-type{fill:#4A72BC}
+  .bp-mark .bp-nodes{stroke:var(--paper)}
+}

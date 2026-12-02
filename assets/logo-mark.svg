@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 124" role="img" aria-label="BoardPositions">
+<defs>
+<radialGradient id="bp-silver" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".55" stop-color="#C9CED4"/><stop offset="1" stop-color="#959CA4"/></radialGradient>
+<mask id="bp-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="104" height="124"><rect width="104" height="124" fill="#fff"/><rect x="18" y="24" width="56" height="74" rx="9" fill="#000"/></mask>
+</defs>
+<g mask="url(#bp-cut)">
+<path class="bp-top" fill="#0F2A5C" d="M12 8H66A30 25 0 0 1 66 58H0V20A12 12 0 0 1 12 8Z"/>
+<path class="bp-bot" fill="#13808F" d="M0 64H70A30 25 0 0 1 70 114H12A12 12 0 0 1 0 102Z"/>
+</g>
+<rect class="bp-stem" x="43.5" y="12" width="5" height="16" rx="2.5" fill="#0F2A5C"/>
+<rect class="bp-stem" x="44" y="94" width="4" height="18" rx="2" fill="#A3A9B0"/>
+<g class="bp-nodes" stroke="#fff" stroke-width="3">
+<circle class="bp-node" style="--i:0" cx="46" cy="9" r="7" fill="#0F2A5C"/>
+<circle class="bp-node" style="--i:1" cx="68" cy="31" r="7.5" fill="url(#bp-silver)"/>
+<circle class="bp-node" style="--i:2" cx="68" cy="91" r="7.5" fill="url(#bp-silver)"/>
+<circle class="bp-node" style="--i:3" cx="46" cy="115" r="7" fill="url(#bp-silver)"/>
+<circle class="bp-node" style="--i:4" cx="24" cy="91" r="7.5" fill="url(#bp-silver)"/>
+<circle class="bp-node" style="--i:5" cx="24" cy="31" r="7.5" fill="url(#bp-silver)"/>
+</g>
+</svg>
