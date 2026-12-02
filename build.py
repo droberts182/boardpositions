@@ -14,9 +14,10 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
-ASSET_VERSION = "3"  # bump when site.css or a script changes, to bust caches
+ASSET_VERSION = "4"  # bump when site.css or a script changes, to bust caches
 
 NAV = [
+    ("features", "features.html", "Features"),
     ("businesses", "businesses.html", "Small businesses"),
     ("startups", "startups.html", "Startups"),
     ("advisors", "advisors.html", "Advisors"),
@@ -85,6 +86,7 @@ FOOTER = """<footer class="site">
         <li><a href="advisors.html#course">First-time advisor guide</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
+        <li><a href="features.html">All features</a></li>
         <li><a href="partners.html">Partners</a></li>
         <li><a href="resources.html">Resources</a></li>
         <li><a href="index.html#trust">Our promises</a></li>

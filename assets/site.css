@@ -385,3 +385,27 @@ footer.site{border-top:1px solid var(--line);padding-block:48px 40px;font-size:.
 .stat .num{color:var(--accent)}
 .way.feature,.plan.feature{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 24px 50px -36px rgba(180,71,31,.55)}
 .pill.brass{background:var(--accent-soft);color:var(--accent)}
+
+/* ===== Features page ===== */
+.feature-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.feature-filter button{font:500 .9rem var(--body);padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .15s}
+.feature-filter button:hover{border-color:var(--ink);color:var(--ink)}
+.feature-filter button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fgroup{padding-block:clamp(48px,6vw,80px)}
+.fgroup[hidden],.fcard[hidden]{display:none}
+.fgroup-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-bottom:32px;max-width:820px}
+.fnum{font-family:var(--display);font-size:clamp(2.6rem,5vw,3.6rem);line-height:.9;color:var(--accent);font-style:italic}
+.band .fnum{color:var(--peach)}
+.fgroup-head .lede{margin-top:8px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:960px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.fgrid{grid-template-columns:1fr}.fgroup-head{grid-template-columns:1fr;gap:8px}}
+.fcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--R);padding:22px;display:grid;gap:10px;align-content:start;position:relative;transition:border-color .15s,transform .15s}
+.fcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.fcard h3{font-size:1.18rem}
+.fcard p{color:var(--muted);font-size:.93rem}
+.fmeta{display:flex;gap:6px}
+.band .fcard{background:color-mix(in srgb,var(--band-ink) 6%,transparent);border-color:var(--band-line)}
+.band .fcard h3{color:var(--band-ink)}
+.band .fcard p{color:var(--band-muted)}
+.band .fcard .textlink{color:var(--peach)}
