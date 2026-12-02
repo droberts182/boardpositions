@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advisory boards for small businesses · BoardPositions.com</title>
+<meta name="description" content="Build an advisory board for your small business: three vetted advisors, four 90-minute meetings a year, and the tools to run them. Try the free board builder.">
+<meta property="og:title" content="Advisory boards for small businesses · BoardPositions.com">
+<meta property="og:description" content="Build an advisory board for your small business: three vetted advisors, four 90-minute meetings a year, and the tools to run them. Try the free board builder.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16202B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="BoardPositions.com home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="9" r="2.2" fill="currentColor"/><circle cx="13" cy="9" r="2.2" fill="currentColor"/><circle cx="18" cy="9" r="2.2" fill="none" stroke="var(--accent)" stroke-width="1.5"/><rect x="5" y="15" width="16" height="5" rx="1" fill="currentColor"/></svg><span>BoardPositions<span class="dom">.com</span></span></a>
+    <ul class="nav-links" id="nav-links"><li><a href="businesses.html" aria-current="page">Small businesses</a></li><li><a href="startups.html">Startups</a></li><li><a href="advisors.html">Advisors</a></li><li><a href="seats.html">Open seats</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="resources.html">Resources</a></li></ul>
+    <div class="nav-cta">
+      <a class="btn small" href="businesses.html#build">Build your board</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">For small businesses</p>
+    <h1>Stop making the big calls <em>alone</em>.</h1>
+    <p class="lede">For businesses doing roughly $500,000 to $10 million a year. We assemble a small advisory board around the decisions in front of you, then give you everything needed to run it: the agreement, the agendas and a place to meet.</p>
+    <div class="cta-row"><a class="btn" href="#build">Try the board builder</a><a class="btn ghost" href="#start">Talk to us</a></div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Board builder · 2 minutes</p>
+      <h2>What should your board look like?</h2>
+      <p class="lede">Answer a few questions and we'll suggest the seats, the meeting format, a rough yearly cost, and a draft seat posting.</p>
+    </div>
+    <div class="tool">
+      <form class="panel" id="builder" onsubmit="return false">
+        <fieldset>
+          <legend>Your industry</legend>
+          <div class="field"><label for="b-ind" class="sr">Industry</label>
+            <select id="b-ind" name="industry">
+              <option>Restaurant or food</option><option>Retail or e-commerce</option><option>Construction or trades</option>
+              <option>Professional services</option><option>Health or wellness</option><option>Software or tech</option>
+              <option>Manufacturing</option><option>Real estate</option><option>Other</option>
+            </select></div>
+        </fieldset>
+        <div class="row2">
+          <fieldset>
+            <legend>Yearly revenue</legend>
+            <div class="field"><select id="b-rev" name="revenue" aria-label="Yearly revenue">
+              <option value="1">Under $500K</option><option value="2" selected>$500K to $2M</option><option value="3">$2M to $10M</option><option value="4">Over $10M</option>
+            </select></div>
+          </fieldset>
+          <fieldset>
+            <legend>Team size</legend>
+            <div class="field"><select id="b-team" name="team" aria-label="Team size">
+              <option>1 to 4</option><option selected>5 to 19</option><option>20 to 99</option><option>100+</option>
+            </select></div>
+          </fieldset>
+        </div>
+        <fieldset>
+          <legend>Biggest challenges (pick up to 3)</legend>
+          <div class="chips" id="b-chal">
+            <label class="chip"><input type="checkbox" value="cash" checked><span>Cash flow and pricing</span></label>
+            <label class="chip"><input type="checkbox" value="sales" checked><span>Growing sales</span></label>
+            <label class="chip"><input type="checkbox" value="marketing"><span>Marketing and brand</span></label>
+            <label class="chip"><input type="checkbox" value="people"><span>Hiring and managing people</span></label>
+            <label class="chip"><input type="checkbox" value="ops"><span>Operations and systems</span></label>
+            <label class="chip"><input type="checkbox" value="expand" checked><span>A second location or expansion</span></label>
+            <label class="chip"><input type="checkbox" value="tech"><span>Technology</span></label>
+            <label class="chip"><input type="checkbox" value="exit"><span>Selling or succession</span></label>
+            <label class="chip"><input type="checkbox" value="capital"><span>Loans or raising money</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>How much time can you give it?</legend>
+          <div class="chips" id="b-fmt">
+            <label class="chip"><input type="radio" name="fmt" value="room"><span>One session for one decision</span></label>
+            <label class="chip"><input type="radio" name="fmt" value="lite" checked><span>A meeting each quarter</span></label>
+            <label class="chip"><input type="radio" name="fmt" value="monthly"><span>A meeting every month</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="result-head"><p class="eyebrow">Your suggested board</p><h3 id="r-title">Three-seat advisory board</h3></div>
+        <div class="result-body">
+          <div id="r-seats"></div>
+          <dl class="kv" id="r-cost"></dl>
+          <div style="display:grid;gap:8px">
+            <p class="eyebrow">Draft seat posting</p>
+            <div class="draft" id="r-draft"></div>
+          </div>
+          <a class="btn" href="#start">Get this board built</a>
+          <p class="fine">Costs are estimates. Advisor honoraria are paid by you directly to the advisors; amounts are agreed with each advisor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The lite format</p>
+      <h2>A real board, sized for a small business.</h2>
+      <p class="lede">Traditional advisory boards cost $5,000 to $15,000 per advisor per year. Ours is lighter by design, so it fits a small company's budget and an advisor's calendar.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="cmp">
+        <thead><tr><th></th><th>Traditional advisory board</th><th class="us">BoardPositions lite board</th></tr></thead>
+        <tbody>
+          <tr><th>Advisors</th><td>4 to 6</td><td class="us">3, chosen for your gaps</td></tr>
+          <tr><th>Meetings</th><td>4 to 6 half or full days a year, in person</td><td class="us">4 × 90 minutes a year, on video</td></tr>
+          <tr><th>Advisor pay</th><td>$1,500 to $3,000 per meeting, or a yearly retainer</td><td class="us">A modest honorarium per meeting, equity, or unpaid by agreement</td></tr>
+          <tr><th>Setup</th><td>Your own network, your own lawyer</td><td class="us">Matched, vetted and signed through the site</td></tr>
+          <tr><th>Between meetings</th><td>Ad hoc emails</td><td class="us">Ask-the-board threads, action items, numbers dashboard</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="decision-room">
+  <div class="wrap band-grid">
+    <div style="display:grid;gap:18px">
+      <p class="eyebrow">Not ready for a board?</p>
+      <h2>Book a decision room.</h2>
+      <p class="lede">One question. Three advisors. Sixty minutes. You send a short brief, they read it beforehand, and you leave with a recommendation and the reasons behind it.</p>
+      <div class="cta-row"><a class="btn" href="#start">Book a decision room</a><a class="btn ghost" href="pricing.html">See pricing</a></div>
+    </div>
+    <ul class="promises">
+      <li><div><b>"Should I open a second location?"</b><span>An operator who has done it, a finance advisor and a local real-estate pro.</span></div></li>
+      <li><div><b>"Is it time to raise prices?"</b><span>Pricing, customer experience and someone from your industry.</span></div></li>
+      <li><div><b>"Should I buy out my partner?"</b><span>Finance, legal-minded operator and a seasoned owner who has been through it.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="boardroom">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The boardroom</p>
+      <h2>Everything a board needs to keep meeting.</h2>
+    </div>
+    <div class="features">
+      <div class="feat"><span class="for">Scheduling</span><h3>Meetings on the calendar</h3><p>Quarterly dates booked a year ahead, with reminders and video links for everyone.</p></div>
+      <div class="feat"><span class="for">Agenda</span><h3>Templates by industry</h3><p>Ready-made agendas for restaurants, contractors, retailers, agencies and more.</p></div>
+      <div class="feat"><span class="for">Pre-read</span><h3>Board packet from your books</h3><p>Upload a profit and loss export and get a one-page summary for your advisors.</p></div>
+      <div class="feat"><span class="for">Record</span><h3>Notes and decision log</h3><p>What was advised, what you decided and why. Searchable when the topic comes back.</p></div>
+      <div class="feat"><span class="for">Follow-up</span><h3>Action items</h3><p>Owners and due dates that roll forward into the next agenda automatically.</p></div>
+      <div class="feat"><span class="for">Numbers</span><h3>Goals dashboard</h3><p>The three to five numbers your board reviews every quarter, in one place.</p></div>
+      <div class="feat"><span class="for">Between meetings</span><h3>Ask the board</h3><p>Post a question to all your advisors and collect answers without a meeting.</p></div>
+      <div class="feat"><span class="for">Payments</span><h3>Honoraria</h3><p>Pay advisors through the site after each meeting, with year-end tax forms handled.</p></div>
+      <div class="feat"><span class="for">Health</span><h3>Attendance and ratings</h3><p>A quick rating after each meeting, and one click to replace an advisor who's gone quiet.</p></div>
+    </div>
+    <p class="fine" style="margin-top:18px">Your financial uploads are visible only to your own advisors, who sign a confidentiality agreement before joining.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Questions owners ask</p><h2>Before you start</h2></div>
+    <details class="faq"><summary>Is an advisory board the same as a board of directors?</summary><p>No. Advisors give advice and you make every decision. They have no vote, no legal authority over the company and no fiduciary duty. Your advisor agreement says so in writing.</p></details>
+    <details class="faq"><summary>Why would experienced people advise a small business?</summary><p>Many are building toward paid board careers, recently retired, or simply want to help local businesses. A real seat, a track record and a modest honorarium are worth a lot to them.</p></details>
+    <details class="faq"><summary>What does it cost all in?</summary><p>Our fee plus whatever honorarium you agree with your advisors. The board builder above gives a rough yearly figure, and full prices are on the <a class="textlink" href="pricing.html">pricing page</a>.</p></details>
+    <details class="faq"><summary>What if an advisor isn't working out?</summary><p>Rate the meeting, tell us, and we'll find a replacement for that seat. Seats have set terms, so rotating someone off is normal and expected.</p></details>
+    <details class="faq"><summary>Can my accountant sit on the board?</summary><p>Yes. Many owners already trust their accountant, and some of our partner firms take the finance seat themselves.</p></details>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap join">
+    <div class="copy">
+      <p class="eyebrow">Get started</p>
+      <h2>Tell us about your business.</h2>
+      <p class="lede">We'll reply within two business days to set up a 20-minute call, then come back with a recommended board and a shortlist.</p>
+      <ul class="promises">
+        <li><div><b>No charge until you approve your shortlist.</b><span>The first call and board design are free.</span></div></li>
+        <li><div><b>Los Angeles first.</b><span>Video meetings work anywhere, but we're vetting LA advisors first.</span></div></li>
+      </ul>
+    </div>
+    <form class="signup" data-kind="Small business" novalidate>
+      <div class="row2">
+        <div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" autocomplete="name" required data-label="your name"></div>
+        <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required data-label="your email"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="s-biz">Business name</label><input id="s-biz" name="business" autocomplete="organization" required data-label="your business name"></div>
+        <div class="field"><label for="s-city">City</label><input id="s-city" name="city" autocomplete="address-level2" placeholder="e.g. Burbank"></div>
+      </div>
+      <div class="field"><label for="s-want">What would you like help with?</label>
+        <select id="s-want" name="interest"><option>A standing advisory board</option><option>A one-time decision room</option><option>Not sure yet</option></select></div>
+      <div class="field"><label for="s-q">The biggest decision in front of you</label><textarea id="s-q" name="question" placeholder="e.g. Whether to open a second location next year"></textarea></div>
+      <button class="btn" type="submit">Send</button>
+      <p class="form-err" role="alert" hidden></p>
+      <p class="form-msg" role="status" hidden></p>
+      <p class="fine">We use your details only to reply to you. We never sell or share them.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="9" r="2.2" fill="currentColor"/><circle cx="13" cy="9" r="2.2" fill="currentColor"/><circle cx="18" cy="9" r="2.2" fill="none" stroke="var(--accent)" stroke-width="1.5"/><rect x="5" y="15" width="16" height="5" rx="1" fill="currentColor"/></svg><span>BoardPositions<span class="dom">.com</span></span></a>
+        <p style="margin-top:12px;max-width:34ch">Advisory boards for companies too small for a board of directors. Starting in Los Angeles.</p>
+      </div>
+      <div><h4>For companies</h4><ul>
+        <li><a href="businesses.html">Small businesses</a></li>
+        <li><a href="startups.html">Startups</a></li>
+        <li><a href="businesses.html#decision-room">Decision room</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+      </ul></div>
+      <div><h4>For advisors</h4><ul>
+        <li><a href="advisors.html">Become an advisor</a></li>
+        <li><a href="seats.html">Open seats</a></li>
+        <li><a href="advisors.html#course">First-time advisor guide</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="index.html#trust">Our promises</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year">2026</span> BoardPositions.com</span>
+      <span>Advisory boards give advice. They are not boards of directors and carry no fiduciary duty.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js?v=1" defer></script>
+<script src="assets/builder.js?v=1" defer></script>
+</body>
+</html>
