@@ -72,7 +72,7 @@ FOOTER = """<footer class="site">
     <div class="foot">
       <div>
         <a class="brand" href="index.html">{logo}{wordmark}</a>
-        <p style="margin-top:12px;max-width:34ch">Advisory boards for companies too small for a board of directors. Starting in Atlanta.</p>
+        <p style="margin-top:12px;max-width:34ch">Advisory boards for growing small businesses and startups. Starting in Atlanta.</p>
       </div>
       <div><h4>For companies</h4><ul>
         <li><a href="businesses.html">Small businesses</a></li>
