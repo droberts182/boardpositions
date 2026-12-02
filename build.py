@@ -14,7 +14,7 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
-ASSET_VERSION = "2"  # bump when site.css or a script changes, to bust caches
+ASSET_VERSION = "3"  # bump when site.css or a script changes, to bust caches
 
 NAV = [
     ("businesses", "businesses.html", "Small businesses"),
@@ -43,7 +43,7 @@ HEAD = """<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#16202B">
+<meta name="theme-color" content="#13221C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
