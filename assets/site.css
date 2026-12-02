@@ -604,3 +604,103 @@ header.site .bp-stem{animation:bp-fade .4s ease both .4s}
   .journey .step.on::after{background:linear-gradient(var(--teal),var(--line))}
   .j-ill{max-width:150px}
 }
+
+/* ===================== Phone and tablet improvements ===================== */
+/* Menu button: a clear icon and a fingertip-sized target. */
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--surface)}
+.mb-lines{display:grid;gap:4px;width:16px}
+.mb-lines i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .3s ease,opacity .2s}
+.nav-open .mb-lines i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-open .mb-lines i:nth-child(2){opacity:0}
+.nav-open .mb-lines i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-menu-cta{display:none}
+@media (max-width:980px){
+  .menu-btn{display:inline-flex}
+  /* Full-screen menu sheet under the header. */
+  .nav-links{position:fixed;top:calc(66px + env(safe-area-inset-top,0px));left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:0;
+    padding:12px 22px calc(28px + env(safe-area-inset-bottom,0px));background:var(--paper);overflow-y:auto;border:0;
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s ease,transform .3s ease,visibility 0s .3s}
+  .nav-open .nav-links{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .3s ease}
+  .nav-links a{display:flex;align-items:center;min-height:56px;padding:0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:1.35rem;color:var(--ink)}
+  .nav-links a[aria-current="page"]{box-shadow:none;color:var(--accent)}
+  .nav-links li{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s}
+  .nav-open .nav-links li{opacity:1;transform:none}
+  .nav-open .nav-links li:nth-child(2){transition-delay:.03s}.nav-open .nav-links li:nth-child(3){transition-delay:.06s}
+  .nav-open .nav-links li:nth-child(4){transition-delay:.09s}.nav-open .nav-links li:nth-child(5){transition-delay:.12s}
+  .nav-open .nav-links li:nth-child(6){transition-delay:.15s}.nav-open .nav-links li:nth-child(7){transition-delay:.18s}
+  .nav-open .nav-links li:nth-child(8){transition-delay:.21s}
+  .nav-menu-cta{display:grid;gap:10px;margin-top:24px}
+  .nav-menu-cta a.btn{border-bottom:0;min-height:52px;justify-content:center;font-family:var(--body);font-size:1rem}
+  .nav-menu-cta a.btn:not(.ghost){color:var(--paper)}
+  html.menu-open,html.menu-open body{overflow:hidden}
+}
+
+/* Sticky action bar on phones. */
+.m-cta{display:none}
+@media (max-width:640px){
+  .m-cta{display:grid;grid-template-columns:1fr auto;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;
+    padding:8px;border-radius:18px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--line);box-shadow:0 16px 40px -18px rgba(15,30,54,.45);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .m-cta.show{transform:none}
+  .m-cta .btn{min-height:48px;justify-content:center}
+  html.menu-open .m-cta{transform:translateY(140%)}
+}
+
+@media (max-width:640px){
+  /* Shorter pages: less padding, tighter headings. */
+  section{padding-block:52px}
+  .hero{padding-block:28px 44px}
+  .page-hero{padding-block:32px 28px}
+  .sec-head{margin-bottom:26px;gap:10px}
+  h2{font-size:1.85rem}
+  .lede{font-size:1.04rem}
+  .hero-copy{gap:18px}
+  .cta-row .btn{flex:1 1 auto;justify-content:center;min-height:50px}
+  /* Readable small labels and bigger tap targets. */
+  .eyebrow,.tag,.pill,.for,.legend,.fine,.th-label,.tent .role,.who,.label,.feat .for,.card .tag{font-size:max(12px,.75rem)}
+  .btn.small{min-height:44px;padding:0 16px}
+  .th-tabs button{min-height:42px;padding:0 14px}
+  .card .textlink,.way .textlink,.fcard .textlink,.res .textlink{display:inline-flex;align-items:center;min-height:44px}
+  details.faq summary{min-height:44px;align-items:center;padding:6px 0}
+  .chip span{padding:10px 14px}
+  .field input,.field select,.field textarea{font-size:16px;min-height:48px} /* 16px stops iOS zooming into fields */
+  /* The three stats as compact rows. */
+  .stats{grid-template-columns:1fr}
+  .stat{grid-template-columns:104px 1fr;align-items:center;gap:14px;padding:18px 0}
+  .stat .num{font-size:2.6rem}
+  /* Swipeable card carousels. */
+  .m-scroll{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;
+    margin-inline:calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding:4px max(18px,env(safe-area-inset-left,0px)) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-scroll::-webkit-scrollbar{display:none}
+  .m-scroll > *{flex:0 0 84%;scroll-snap-align:start}
+  .m-dots{display:flex;justify-content:center;gap:2px;margin-top:6px}
+  .m-dots button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+  .m-dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .25s,background .25s}
+  .m-dots button.on::before{width:20px;background:var(--teal)}
+  /* Comparison and cards: lighter padding. */
+  .diff > div{padding:22px}
+  .card,.way,.plan,.panel,form.signup{padding:20px}
+  .join{gap:28px}
+  /* Open seats: filters collapse behind a button so seats show first. */
+  .filters-toggle{display:inline-flex;min-height:44px;justify-self:start}
+  .filters{display:none}
+  .filters.open{display:grid}
+  .f-count{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--teal);color:#fff;font-size:.75rem;margin-left:6px}
+  .listing{padding:20px}
+  .listing .side{flex-direction:row}
+  /* Keep content clear of the sticky bar at the very bottom. */
+  footer.site{padding-bottom:96px}
+}
+@media (min-width:641px){.filters-toggle{display:none}}
+.m-dots{display:none}
+@media (max-width:640px){.m-dots{display:flex}}
+/* A blurred header traps fixed children; drop the blur while the menu sheet is open. */
+@media (max-width:980px){header.site.nav-open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}}
+.f-count[hidden]{display:none!important}
+.m-only{display:none}
+@media (max-width:640px){.m-only{display:block}.price-grid .plan.feature{order:-1}}
+@media (max-width:640px){
+  .feature-filter{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 6px;scrollbar-width:none}
+  .feature-filter::-webkit-scrollbar{display:none}
+  .feature-filter button{min-height:44px;white-space:nowrap;flex:none}
+}

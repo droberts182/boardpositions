@@ -14,7 +14,7 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
-ASSET_VERSION = "7"  # bump when site.css or a script changes, to bust caches
+ASSET_VERSION = "8"  # bump when site.css or a script changes, to bust caches
 
 NAV = [
     ("features", "features.html", "Features"),
@@ -58,10 +58,10 @@ HEAD = """<!doctype html>
 HEADER = """<header class="site">
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="BoardPositions.com home">{logo}{wordmark}</a>
-    <ul class="nav-links" id="nav-links">{links}</ul>
+    <ul class="nav-links" id="nav-links">{links}<li class="nav-menu-cta"><a class="btn" href="businesses.html#build">Build my board</a><a class="btn ghost" href="startups.html#post">Post a startup seat</a><a class="btn ghost" href="advisors.html#apply">Apply to advise</a></li></ul>
     <div class="nav-cta">
       <a class="btn small" href="businesses.html#build">Build your board</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span class="mb-lines" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-text">Menu</span></button>
     </div>
   </div>
 </header>
@@ -100,7 +100,8 @@ FOOTER = """<footer class="site">
 </footer>
 """
 
-TAIL = """<script src="assets/site.js?v={v}" defer></script>
+TAIL = """<div class="m-cta" aria-hidden="true"><a class="btn" href="businesses.html#build" tabindex="-1">Build my board</a><a class="btn ghost" href="advisors.html#apply" tabindex="-1">Advise</a></div>
+<script src="assets/site.js?v={v}" defer></script>
 {scripts}</body>
 </html>
 """
